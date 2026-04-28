@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Disaster Relief Task Coordination Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>Relief Portal</h1>
+        <p>Coordinate disaster response tasks</p>
+      </div>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>Volunteers</h2>
+          <button id="openVolunteerModal" class="secondary-btn">Register</button>
+        </div>
+        <div id="volunteerList" class="volunteer-list"></div>
+      </section>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">NGO Task Dashboard</p>
+          <h2>Disaster Relief Coordination</h2>
+        </div>
+        <button id="openTaskModal" class="primary-btn">+ New Task</button>
+      </header>
+      <p id="apiMessage" class="api-message hidden"></p>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <span>Active Tasks</span>
+          <strong id="activeCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Critical Tasks</span>
+          <strong id="criticalCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Volunteers</span>
+          <strong id="volunteerCount">0</strong>
+        </article>
+        <article class="stat-card">
+          <span>Completed Today</span>
+          <strong id="completedCount">0</strong>
+        </article>
+      </section>
+
+      <section class="toolbar">
+        <div id="priorityFilters" class="pill-group">
+          <button class="pill active" data-priority="all">All</button>
+          <button class="pill" data-priority="critical">Critical</button>
+          <button class="pill" data-priority="high">High</button>
+          <button class="pill" data-priority="medium">Medium</button>
+        </div>
+        <input id="searchInput" type="search" placeholder="Search by task title..." />
+      </section>
+
+      <section id="taskGrid" class="task-grid"></section>
+    </main>
+  </div>
+
+  <div id="taskModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+      <div class="modal-head">
+        <h3 id="taskModalTitle">Create Task</h3>
+        <button class="icon-btn close-modal" data-close="#taskModal" aria-label="Close task modal">x</button>
+      </div>
+      <form id="taskForm" class="modal-form">
+        <label>
+          Task title
+          <input id="taskTitle" name="title" type="text" />
+          <small id="titleError" class="error-msg"></small>
+        </label>
+
+        <label>
+          Priority
+          <select id="taskPriority" name="priority">
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+          </select>
+        </label>
+
+        <label>
+          Minimum volunteers
+          <input id="minVolunteers" name="minVolunteers" type="number" min="1" value="1" />
+        </label>
+
+        <label>
+          Description
+          <textarea id="taskDescription" name="description" rows="4" maxlength="200"></textarea>
+          <small id="descriptionCounter" class="muted-text">200 / 200</small>
+          <small id="descriptionError" class="error-msg"></small>
+        </label>
+
+        <fieldset class="checkbox-group">
+          <legend>Required skills</legend>
+          <label><input type="checkbox" name="skills" value="First Aid" /> First Aid</label>
+          <label><input type="checkbox" name="skills" value="Medical" /> Medical</label>
+          <label><input type="checkbox" name="skills" value="Engineering" /> Engineering</label>
+          <label><input type="checkbox" name="skills" value="Logistics" /> Logistics</label>
+          <label><input type="checkbox" name="skills" value="Water Sanitation" /> Water Sanitation</label>
+        </fieldset>
+
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn close-modal" data-close="#taskModal">Cancel</button>
+          <button type="submit" class="primary-btn">Create Task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="volunteerModal" class="modal-overlay hidden" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="volunteerModalTitle">
+      <div class="modal-head">
+        <h3 id="volunteerModalTitle">Register Volunteer</h3>
+        <button class="icon-btn close-modal" data-close="#volunteerModal" aria-label="Close volunteer modal">x</button>
+      </div>
+      <form id="volunteerForm" class="modal-form">
+        <label>
+          Name
+          <input id="volunteerName" name="name" type="text" required />
+        </label>
+        <label>
+          Email
+          <input id="volunteerEmail" name="email" type="email" required />
+          <small id="emailError" class="error-msg"></small>
+        </label>
+        <fieldset class="checkbox-group">
+          <legend>Skills</legend>
+          <label><input type="checkbox" name="volSkills" value="First Aid" /> First Aid</label>
+          <label><input type="checkbox" name="volSkills" value="Medical" /> Medical</label>
+          <label><input type="checkbox" name="volSkills" value="Engineering" /> Engineering</label>
+          <label><input type="checkbox" name="volSkills" value="Logistics" /> Logistics</label>
+          <label><input type="checkbox" name="volSkills" value="Water Sanitation" /> Water Sanitation</label>
+        </fieldset>
+        <div class="modal-actions">
+          <button type="button" class="secondary-btn close-modal" data-close="#volunteerModal">Cancel</button>
+          <button type="submit" class="primary-btn">Register</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
